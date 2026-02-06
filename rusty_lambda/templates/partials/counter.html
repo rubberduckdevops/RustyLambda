@@ -1,0 +1,7 @@
+<p>Count: <strong>{{ count }}</strong></p>
+<button hx-post="/counter/increment" hx-target="#counter" hx-swap="innerHTML">
+    Increment
+</button>
+<button hx-post="/counter/decrement" hx-target="#counter" hx-swap="innerHTML">
+    Decrement
+</button>

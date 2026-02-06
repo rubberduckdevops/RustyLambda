@@ -1,0 +1,12 @@
+<ul>
+{% for todo in todos %}
+    <li>
+        {{ todo }}
+        <button hx-delete="/todos/{{ loop.index0 }}" hx-target="#todo-list" hx-swap="innerHTML">
+            &times;
+        </button>
+    </li>
+{% else %}
+    <li>No todos yet!</li>
+{% endfor %}
+</ul>

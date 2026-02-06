@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Rusty Lambda{% endblock %}
+
+{% block content %}
+<h1>Rusty Lambda with HTMX</h1>
+
+<div class="card">
+    <h2>Counter Example</h2>
+    <div id="counter" hx-get="/counter" hx-trigger="load">
+        Loading...
+    </div>
+</div>
+
+<div class="card">
+    <h2>Greeting Example</h2>
+    <form hx-post="/greet" hx-target="#greeting-result" hx-swap="innerHTML">
+        <input type="text" name="name" placeholder="Enter your name" required>
+        <button type="submit">Say Hello</button>
+    </form>
+    <div id="greeting-result" style="margin-top: 1rem;"></div>
+</div>
+
+<div class="card">
+    <h2>Todo List</h2>
+    <div id="todo-list" hx-get="/todos" hx-trigger="load">
+        Loading...
+    </div>
+    <form hx-post="/todos" hx-target="#todo-list" hx-swap="innerHTML" style="margin-top: 1rem;">
+        <input type="text" name="task" placeholder="New task" required>
+        <button type="submit">Add</button>
+    </form>
+</div>
+{% endblock %}
